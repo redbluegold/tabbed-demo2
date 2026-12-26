@@ -19,7 +19,7 @@ export function ManifestoSection() {
   return (
     <section
       id="vision"
-      className="bg-[#F4F1EA] py-32 md:py-44 px-6 md:px-10"
+      className="bg-[#F4F1EA] pt-10 pb-20 md:pt-14 md:pb-28 px-6 md:px-10"
     >
       <div className="max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium text-[#7A776F] mb-9">

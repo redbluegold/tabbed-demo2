@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 interface SmoothScrollProviderProps {
@@ -9,6 +10,7 @@ interface SmoothScrollProviderProps {
 
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const prefersReduced =
@@ -35,33 +37,20 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     };
     rafId = window.requestAnimationFrame(raf);
 
-    const handleAnchorClick = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null;
-      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
-      if (!anchor) return;
-
-      const href = anchor.getAttribute("href");
-      if (!href || href === "#") return;
-
-      const destination = document.querySelector(href) as HTMLElement | null;
-      if (!destination) return;
-
-      event.preventDefault();
-      lenis.scrollTo(destination, {
-        offset: -80,
-        duration: 1.2,
-      });
-    };
-
-    document.addEventListener("click", handleAnchorClick);
-
     return () => {
-      document.removeEventListener("click", handleAnchorClick);
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
 
   return <>{children}</>;
 }

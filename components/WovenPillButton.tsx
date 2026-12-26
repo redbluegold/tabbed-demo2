@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
 
 const BAR_COUNT = 10;
@@ -76,6 +77,13 @@ export function WovenPillButton({
   };
 
   if (href) {
+    if (href.startsWith("/")) {
+      return (
+        <Link href={href} onClick={onClick} {...sharedProps}>
+          {content}
+        </Link>
+      );
+    }
     return (
       <a href={href} onClick={onClick} {...sharedProps}>
         {content}

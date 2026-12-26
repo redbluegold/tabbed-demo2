@@ -29,11 +29,10 @@ export function ParallaxDeskSection() {
 
   return (
     <section
-      id="desk"
       ref={containerRef}
       className="bg-[#F4F1EA] px-3 md:px-4 pb-16 md:pb-24"
     >
-      <div className="relative min-h-[78vh] w-full rounded-2xl overflow-hidden flex items-end lg:items-center p-6 md:p-14">
+      <div className="relative min-h-[74vh] w-full rounded-2xl overflow-hidden flex items-end lg:items-center p-6 md:p-14">
         {/* Scroll-linked Background Media */}
         <motion.div
           className="absolute inset-0 scale-[1.18] will-change-transform"
@@ -41,14 +40,14 @@ export function ParallaxDeskSection() {
         >
           <Image
             src={MEDIA.deskCampus}
-            alt="Students and academic buildings across the engineering campus grounds"
+            alt="Campus walkways and engineering department buildings in Pune"
             fill
             sizes="100vw"
             className="object-cover object-center"
           />
         </motion.div>
 
-        {/* Subtle Dark Gradient Scrim for Card Contrast */}
+        {/* Subtle Dark Gradient Scrim */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#121211]/55 via-[#121211]/20 to-[#121211]/25"
@@ -71,20 +70,23 @@ export function ParallaxDeskSection() {
           />
 
           <p className="mt-6 text-[15px] leading-[1.68] text-[#42413D]">
-            Technical rigor alone does not define an institution. Over twenty-six
-            years in engineering education, my conviction has remained constant:
-            when laboratories reward curiosity, faculty are mentored with trust,
-            and governance serves student outcomes, graduates enter society ready
-            to design systems that endure.
+            Technical rigor alone does not define an academic community. Over
+            twenty-six years in the classroom and dean&apos;s office, my belief
+            has remained simple: when laboratories reward curiosity, faculty are
+            supported with trust, and teaching stays anchored in real problems,
+            students graduate ready to serve with integrity.
           </p>
 
           <p className="mt-4 text-[14px] leading-[1.6] text-[#7A776F]">
-            — Dr. Rajeshwar Deshmukh, Ph.D. (Mechanical &amp; Systems Engineering)
+            — Dr. Rajeshwar Deshmukh, Ph.D.
           </p>
 
-          <div className="mt-8">
-            <WovenPillButton href="#contact" variant="solid">
-              DOWNLOAD DOSSIER
+          <div className="mt-8 flex flex-wrap gap-3.5">
+            <WovenPillButton href="/journey" variant="solid">
+              EXPLORE JOURNEY
+            </WovenPillButton>
+            <WovenPillButton href="/cv" variant="dark">
+              PRINTABLE CV
             </WovenPillButton>
           </div>
         </motion.article>

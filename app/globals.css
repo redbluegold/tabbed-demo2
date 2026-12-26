@@ -87,3 +87,18 @@ html.lenis body {
   transform: scaleX(1);
   background-color: #4D73C3;
 }
+
+/* Clean academic print formatting for /cv */
+@media print {
+  html,
+  body {
+    background-color: #FFFFFF !important;
+    color: #181817 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    margin: 14mm 16mm;
+  }
+}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -19,9 +21,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Dr. Rajeshwar Deshmukh — Principal & Professor of Engineering",
+  title: {
+    default: "Dr. Rajeshwar Deshmukh — Principal & Professor of Engineering",
+    template: "%s · Dr. Rajeshwar Deshmukh",
+  },
   description:
-    "Editorial academic portfolio of Dr. Rajeshwar Deshmukh, Principal & Professor of Mechanical and Systems Engineering, advancing autonomous engineering education, applied research ecosystems, and industry-academia partnerships.",
+    "Academic portfolio of Dr. Rajeshwar Deshmukh, Principal & Professor of Mechanical Engineering, featuring leadership trajectory, research publications, patents, academic CV, and correspondence.",
 };
 
 export default function RootLayout({
@@ -35,9 +40,13 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#F4F1EA] text-[#181817] antialiased selection:bg-[#284599] selection:text-white">
+      <body className="bg-[#F4F1EA] text-[#181817] antialiased selection:bg-[#284599] selection:text-white flex min-h-screen flex-col">
         <MotionConfig reducedMotion="user">
-          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <SmoothScrollProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </SmoothScrollProvider>
         </MotionConfig>
       </body>
     </html>

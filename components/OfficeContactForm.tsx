@@ -74,7 +74,8 @@ export function OfficeContactForm() {
           </div>
 
           <MaskedText
-            as="h2"
+            as="h1"
+            immediate
             lines={["Office of the", "Principal."]}
             className="font-light text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[1.06] tracking-[-0.03em] text-[#181817]"
           />
