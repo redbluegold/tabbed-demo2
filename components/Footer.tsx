@@ -43,21 +43,21 @@ export function Footer() {
               <Link
                 href="/contact"
                 aria-label="Connect via Office"
-                className="w-10 h-10 rounded-full border border-white/25 inline-flex items-center justify-center text-[11px] font-medium tracking-[0.04em] text-white/85 hover:border-[#4D73C3] hover:text-[#4D73C3] transition-colors"
+                className="w-11 h-11 rounded-full border border-white/25 inline-flex items-center justify-center text-[11px] font-medium tracking-[0.04em] text-white/85 hover:border-[#4D73C3] hover:text-[#4D73C3] transition-colors"
               >
                 in
               </Link>
               <Link
                 href="/research"
                 aria-label="Publications & Patents Archive"
-                className="w-10 h-10 rounded-full border border-white/25 inline-flex items-center justify-center text-white/85 hover:border-[#4D73C3] hover:text-[#4D73C3] transition-colors"
+                className="w-11 h-11 rounded-full border border-white/25 inline-flex items-center justify-center text-white/85 hover:border-[#4D73C3] hover:text-[#4D73C3] transition-colors"
               >
                 <BookOpen className="w-4 h-4" strokeWidth={1.35} />
               </Link>
               <a
                 href="mailto:principal.deshmukh@engineering-institute.edu.in"
                 aria-label="Email Secretariat"
-                className="w-10 h-10 rounded-full border border-white/25 inline-flex items-center justify-center text-white/85 hover:border-[#4D73C3] hover:text-[#4D73C3] transition-colors"
+                className="w-11 h-11 rounded-full border border-white/25 inline-flex items-center justify-center text-white/85 hover:border-[#4D73C3] hover:text-[#4D73C3] transition-colors"
               >
                 <Mail className="w-4 h-4" strokeWidth={1.35} />
               </a>
@@ -108,7 +108,7 @@ export function Footer() {
 
           <Link
             href="/contact"
-            className="dispatch-link font-editorial font-light text-[clamp(1.35rem,2.2vw,1.9rem)] tracking-[-0.02em] text-white hover:text-[#4D73C3] transition-colors self-start lg:self-auto"
+            className="dispatch-link font-editorial font-light text-[clamp(1.2rem,2.4vw,1.9rem)] tracking-[-0.02em] text-white hover:text-[#4D73C3] transition-colors self-start lg:self-auto"
           >
             <span>Write to the Principal&apos;s Office</span>
             <ArrowUpRight className="w-5 h-5" strokeWidth={1.35} />

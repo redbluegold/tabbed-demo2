@@ -63,7 +63,7 @@ export function OfficeContactForm() {
   return (
     <section
       id="contact"
-      className="bg-[#F4F1EA] py-28 md:py-36 px-6 md:px-14"
+      className="adaptive-section bg-[#F4F1EA] py-14 md:py-24 px-5 sm:px-6 md:px-14"
     >
       <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
         {/* Left 5 Cols: Display Heading + Secretariat Info */}
@@ -208,7 +208,7 @@ export function OfficeContactForm() {
                       value={form.fullName}
                       onChange={handleChange}
                       placeholder="DR. ANANYA KULKARNI"
-                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-xs uppercase tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors"
+                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-[16px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors"
                     />
                   </div>
 
@@ -226,7 +226,7 @@ export function OfficeContactForm() {
                       value={form.email}
                       onChange={handleChange}
                       placeholder="NAME@UNIVERSITY.EDU.IN"
-                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-xs uppercase tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors"
+                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-[16px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export function OfficeContactForm() {
                       name="inquiryType"
                       value={form.inquiryType}
                       onChange={handleChange}
-                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-xs uppercase tracking-[0.14em] text-[#181817] focus:border-[#284599] outline-none transition-colors cursor-pointer"
+                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-[16px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#181817] focus:border-[#284599] outline-none transition-colors cursor-pointer"
                     >
                       {INQUIRY_OPTIONS.map((option) => (
                         <option key={option} value={option} className="bg-[#F4F1EA]">
@@ -268,7 +268,7 @@ export function OfficeContactForm() {
                       value={form.institution}
                       onChange={handleChange}
                       placeholder="INSTITUTE OR ENTERPRISE NAME"
-                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-xs uppercase tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors"
+                      className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-[16px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export function OfficeContactForm() {
                     value={form.message}
                     onChange={handleChange}
                     placeholder="SHARE BRIEF CONTEXT, PROPOSED DATES, OR COLLABORATION SCOPE..."
-                    className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-xs uppercase tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors resize-none"
+                    className="w-full border-b border-[#D6D2C7] bg-transparent py-4 text-[16px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#181817] placeholder:text-[#7A776F]/60 focus:border-[#284599] outline-none transition-colors resize-none"
                   />
                 </div>
 

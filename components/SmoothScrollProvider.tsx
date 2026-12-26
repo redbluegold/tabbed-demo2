@@ -3,21 +3,34 @@
 import React, { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { useDevice } from "@/components/DeviceProvider";
 
 interface SmoothScrollProviderProps {
   children: React.ReactNode;
 }
 
+/**
+ * Enables Lenis smooth-wheel scrolling exclusively on desktop/laptop mouse
+ * viewports when reduced-motion is off. Mobile, tablet, and coarse-pointer
+ * touch hybrids retain native browser touch momentum with zero scroll hijacking.
+ */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
+  const { device, input, reducedMotion, ready } = useDevice();
+
+  const shouldEnableLenis =
+    ready &&
+    !reducedMotion &&
+    input === "mouse" &&
+    (device === "desktop" || device === "laptop");
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
+    if (!shouldEnableLenis) {
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+      }
       return;
     }
 
@@ -42,7 +55,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [shouldEnableLenis]);
 
   useEffect(() => {
     if (lenisRef.current) {

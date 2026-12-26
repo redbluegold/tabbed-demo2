@@ -48,7 +48,7 @@ export function LeadershipJourney() {
   return (
     <section
       id="journey"
-      className="bg-[#EAE6DC] py-28 md:py-36 px-6 md:px-14"
+      className="adaptive-section bg-[#EAE6DC] py-20 md:py-32 px-5 sm:px-6 md:px-14 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1320px]">
         {/* Header */}
@@ -64,11 +64,11 @@ export function LeadershipJourney() {
               "Retooling Engineering Education",
               "With Applied Research.",
             ]}
-            className="font-light text-[clamp(2rem,3.9vw,3.35rem)] leading-[1.09] tracking-[-0.028em] text-[#181817]"
+            className="adaptive-section-heading font-light text-[clamp(1.85rem,3.9vw,3.35rem)] leading-[1.09] tracking-[-0.028em] text-[#181817]"
           />
         </div>
 
-        <div className="border-t border-[#D6D2C7] my-12" />
+        <div className="adaptive-journey-divider border-t border-[#D6D2C7] my-10 md:my-12" />
 
         {/* Phase Pill Tabs with Sliding layoutId Background */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -79,7 +79,7 @@ export function LeadershipJourney() {
                 key={phase.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`relative rounded-full px-5 sm:px-6 py-3 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-300 cursor-pointer border ${
+                className={`adaptive-touch-btn relative rounded-full px-5 sm:px-6 py-3 min-h-[44px] text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-300 cursor-pointer border ${
                   isSelected
                     ? "text-white border-[#284599]"
                     : "text-[#42413D] border-[#D6D2C7] hover:border-[#284599]/60 hover:text-[#181817]"
@@ -103,7 +103,7 @@ export function LeadershipJourney() {
         </div>
 
         {/* Content + Minimalist Orbital SVG Ecosystem Diagram */}
-        <div className="mt-14 lg:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="adaptive-journey-grid mt-12 lg:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* Left Narrative */}
           <div className="lg:col-span-6 min-h-[280px] flex flex-col justify-center">
             <AnimatePresence mode="wait">
@@ -140,12 +140,12 @@ export function LeadershipJourney() {
             </AnimatePresence>
           </div>
 
-          {/* Right Circular Institutional Ecosystem SVG (440px diameter) */}
+          {/* Right Circular Institutional Ecosystem SVG (overflow-proof viewBox) */}
           <div className="lg:col-span-6 flex items-center justify-center">
-            <div className="relative w-full max-w-[440px] aspect-square">
+            <div className="adaptive-journey-diagram relative w-full max-w-[500px] aspect-[660/440]">
               <svg
-                viewBox="0 0 440 440"
-                className="w-full h-full overflow-visible"
+                viewBox="-110 0 660 440"
+                className="w-full h-full"
                 role="img"
                 aria-label={`Institutional ecosystem diagram for ${currentPhase.period}`}
               >

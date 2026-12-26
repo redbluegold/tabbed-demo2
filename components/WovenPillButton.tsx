@@ -28,7 +28,7 @@ export function WovenPillButton({
   const [hovered, setHovered] = useState(false);
 
   const baseStyles =
-    "relative inline-flex items-center justify-center rounded-full overflow-hidden px-6 py-3 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-300 cursor-pointer whitespace-nowrap select-none";
+    "adaptive-touch-btn relative inline-flex items-center justify-center rounded-full overflow-hidden px-6 py-3 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-300 cursor-pointer whitespace-nowrap select-none";
 
   const variantStyles =
     variant === "light"

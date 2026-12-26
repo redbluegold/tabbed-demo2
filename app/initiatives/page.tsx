@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { INITIATIVES, MEDIA } from "@/data/principal";
 import { MaskedText, RevealBlock } from "@/components/MaskedText";
 import { WovenPillButton } from "@/components/WovenPillButton";
+import { AdaptiveSnapStrip } from "@/components/AdaptiveSnapStrip";
 
 export const metadata: Metadata = {
   title: "Initiatives & Mentorship",
@@ -16,9 +17,9 @@ export default function InitiativesPage() {
   return (
     <div className="bg-[#F4F1EA]">
       {/* Page Intro + Dual Strategic Pillars */}
-      <section className="bg-[#F4F1EA] pt-28 md:pt-36 pb-24 md:pb-32 px-6 md:px-14">
+      <section className="adaptive-page-intro bg-[#F4F1EA] pt-[calc(var(--nav-h)+2.25rem)] md:pt-[calc(var(--nav-h)+3.25rem)] pb-20 md:pb-28 px-5 sm:px-6 md:px-14">
         <div className="mx-auto max-w-[1320px]">
-          <div className="border-b border-[#D6D2C7] pb-12 mb-14 max-w-4xl">
+          <div className="border-b border-[#D6D2C7] pb-8 md:pb-12 mb-10 md:mb-14 max-w-4xl">
             <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium text-[#7A776F] mb-5">
               <span className="w-[6px] h-[6px] rounded-full bg-[#284599] inline-block" />
               <span>Strategic Pillars</span>
@@ -36,19 +37,23 @@ export default function InitiativesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <AdaptiveSnapStrip
+            label="Strategic Pillars"
+            itemCount={INITIATIVES.length}
+            desktopGridClassName="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
             {INITIATIVES.map((item, idx) => (
               <RevealBlock key={item.id} delay={idx * 0.1}>
                 <Link
                   href={item.href}
-                  className="relative block aspect-[4/3.5] rounded-xl overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#284599]"
+                  className="adaptive-initiative-card relative block aspect-[4/3.5] rounded-xl overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#284599]"
                 >
                   <Image
                     src={item.image}
                     alt={item.alt}
                     fill
                     priority={idx === 0}
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 86vw, 50vw"
                     className="object-cover object-center transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                   />
                   <div
@@ -56,25 +61,25 @@ export default function InitiativesPage() {
                     className="absolute inset-0 bg-gradient-to-t from-[#0D0F12]/88 via-[#0D0F12]/28 to-transparent"
                   />
 
-                  <div className="relative z-10 h-full p-7 sm:p-9 flex flex-col justify-between">
+                  <div className="relative z-10 h-full p-6 sm:p-9 flex flex-col justify-between">
                     <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] font-medium text-white/85">
                       <span className="w-[6px] h-[6px] rounded-full bg-white inline-block" />
                       <span>{item.eyebrow}</span>
                     </div>
 
-                    <div className="flex items-end justify-between gap-6">
+                    <div className="flex items-end justify-between gap-4 sm:gap-6">
                       <div className="max-w-[440px]">
-                        <h2 className="font-light text-[clamp(1.5rem,2.4vw,2.1rem)] leading-[1.13] tracking-[-0.025em] text-white">
+                        <h2 className="font-light text-[clamp(1.35rem,2.4vw,2.1rem)] leading-[1.13] tracking-[-0.025em] text-white">
                           {item.title}
                         </h2>
-                        <p className="mt-3 text-[14px] leading-[1.58] text-white/80">
+                        <p className="mt-2.5 sm:mt-3 text-[13px] sm:text-[14px] leading-[1.55] sm:leading-[1.58] text-white/80">
                           {item.summary}
                         </p>
                       </div>
 
                       <span
                         aria-hidden="true"
-                        className="w-12 h-12 rounded-full border border-white/45 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#284599] group-hover:border-[#284599]"
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/45 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#284599] group-hover:border-[#284599]"
                       >
                         <ArrowRight
                           className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -86,7 +91,7 @@ export default function InitiativesPage() {
                 </Link>
               </RevealBlock>
             ))}
-          </div>
+          </AdaptiveSnapStrip>
         </div>
       </section>
 

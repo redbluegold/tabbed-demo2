@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#F4F1EA] pt-10 md:pt-14">
+    <div className="bg-[#F4F1EA] pt-[calc(var(--nav-h)+0.5rem)] md:pt-[calc(var(--nav-h)+1rem)]">
       <OfficeContactForm />
     </div>
   );

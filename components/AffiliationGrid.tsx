@@ -48,7 +48,7 @@ export function AffiliationGrid() {
                   }
                 }}
                 aria-label={`${item.fullName}: ${item.role}, ${item.tenure}`}
-                className="aspect-[16/10] border-r border-b border-[#D6D2C7] relative overflow-hidden group cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#284599]"
+                className="min-h-[136px] aspect-[16/10] border-r border-b border-[#D6D2C7] relative overflow-hidden group cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#284599]"
               >
                 {/* Default Monochrome Wordmark */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300 group-hover:opacity-0">

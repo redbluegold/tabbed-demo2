@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import { MotionConfig } from "motion/react";
+import { DeviceProvider } from "@/components/DeviceProvider";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -40,13 +41,15 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#F4F1EA] text-[#181817] antialiased selection:bg-[#284599] selection:text-white flex min-h-screen flex-col">
+      <body className="bg-[#F4F1EA] text-[#181817] antialiased selection:bg-[#284599] selection:text-white flex min-h-[100dvh] flex-col">
         <MotionConfig reducedMotion="user">
-          <SmoothScrollProvider>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </SmoothScrollProvider>
+          <DeviceProvider>
+            <SmoothScrollProvider>
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </SmoothScrollProvider>
+          </DeviceProvider>
         </MotionConfig>
       </body>
     </html>

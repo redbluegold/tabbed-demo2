@@ -14,8 +14,8 @@ export default function JourneyPage() {
   return (
     <div className="bg-[#F4F1EA]">
       {/* Page Intro Header */}
-      <section className="pt-28 md:pt-36 pb-6 px-6 md:px-14 bg-[#F4F1EA]">
-        <div className="mx-auto max-w-[1320px] border-b border-[#D6D2C7] pb-12">
+      <section className="adaptive-page-intro pt-[calc(var(--nav-h)+2.25rem)] md:pt-[calc(var(--nav-h)+3.25rem)] pb-6 px-5 sm:px-6 md:px-14 bg-[#F4F1EA]">
+        <div className="mx-auto max-w-[1320px] border-b border-[#D6D2C7] pb-8 md:pb-12">
           <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium text-[#7A776F] mb-5">
             <span className="w-[6px] h-[6px] rounded-full bg-[#284599] inline-block" />
             <span>Journey &amp; Governance</span>

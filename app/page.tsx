@@ -39,10 +39,10 @@ export default function HomePage() {
       <ParallaxDeskSection />
 
       {/* 3. Academic & Institutional Impact (4-Card Symmetric Grid) */}
-      <section className="bg-[#EAE6DC] py-24 md:py-32 px-6 md:px-14">
+      <section className="adaptive-section bg-[#EAE6DC] py-20 md:py-32 px-5 sm:px-6 md:px-14">
         <div className="mx-auto max-w-[1320px]">
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium text-[#7A776F] mb-6">
+            <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium text-[#7A776F] mb-5 sm:mb-6">
               <span className="w-[6px] h-[6px] rounded-full bg-[#284599] inline-block" />
               <span>Career Snapshot</span>
             </div>
@@ -50,14 +50,14 @@ export default function HomePage() {
             <MaskedText
               as="h2"
               lines={["Academic & Institutional", "Impact."]}
-              className="font-light text-[clamp(2rem,3.9vw,3.3rem)] leading-[1.09] tracking-[-0.028em] text-[#181817]"
+              className="adaptive-section-heading font-light text-[clamp(1.9rem,3.9vw,3.3rem)] leading-[1.09] tracking-[-0.028em] text-[#181817]"
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-14">
+          <div className="adaptive-impact-grid grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-4xl mx-auto mt-10 sm:mt-14">
             {HOME_IMPACT_METRICS.map((metric, idx) => (
               <RevealBlock key={metric.id} delay={idx * 0.08}>
-                <article className="h-full border border-[#D6D2C7] rounded-xl p-8 md:p-10 bg-[#F4F1EA] transition-colors duration-300 hover:border-[#284599]/50">
+                <article className="adaptive-impact-card h-full border border-[#D6D2C7] rounded-xl p-7 sm:p-8 md:p-10 bg-[#F4F1EA] transition-colors duration-300 hover:border-[#284599]/50">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="font-editorial font-light text-[clamp(2.35rem,3.8vw,3.2rem)] leading-[1.05] tracking-[-0.03em] text-[#181817]">

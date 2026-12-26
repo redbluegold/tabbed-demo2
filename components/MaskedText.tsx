@@ -39,7 +39,7 @@ export function MaskedText({
         {lines.map((line, index) => (
           <span
             key={`${line}-${index}`}
-            className="block overflow-hidden pb-[0.08em]"
+            className="block overflow-hidden pb-[0.16em] -mb-[0.08em]"
           >
             <motion.span
               className="block will-change-transform"

@@ -23,7 +23,7 @@ export default function CVPage() {
   ).length;
 
   return (
-    <div className="bg-[#F4F1EA] print:bg-white pt-28 md:pt-36 print:pt-0 pb-24 md:pb-32 print:pb-0 px-6 md:px-14 print:px-0">
+    <div className="bg-[#F4F1EA] print:bg-white pt-[calc(var(--nav-h)+2.25rem)] md:pt-[calc(var(--nav-h)+3.25rem)] print:pt-0 pb-20 md:pb-32 print:pb-0 px-5 sm:px-6 md:px-14 print:px-0">
       <div className="mx-auto max-w-[1040px]">
         {/* Header Bar */}
         <div className="border-b border-[#D6D2C7] pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">

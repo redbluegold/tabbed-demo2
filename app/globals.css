@@ -15,6 +15,16 @@
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
+:root {
+  --nav-h: 72px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 80px;
+  }
+}
+
 @layer base {
   html {
     background-color: #F4F1EA;
@@ -24,12 +34,14 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   body {
     background-color: #F4F1EA;
     color: #181817;
     overflow-x: clip;
+    min-height: 100dvh;
   }
 
   h1,
@@ -60,6 +72,165 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* =====================================================================
+   Device-Aware Adaptive Layout Rules
+   ===================================================================== */
+
+/* Compact Laptop (1024px+ wide, <= 780px tall: 1366x768, 1280x720)
+   Keep all desktop animations intact while tightening vertical rhythm so
+   headlines, visuals, and primary controls fit inside 100svh - --nav-h. */
+html[data-device="laptop"] .adaptive-hero {
+  padding-top: calc(var(--nav-h) + 1.25rem) !important;
+  padding-bottom: 1.5rem !important;
+  min-height: calc(100svh - 0px);
+  display: flex;
+  align-items: center;
+}
+
+html[data-device="laptop"] .adaptive-hero-portrait {
+  max-height: calc(100svh - var(--nav-h) - 11.25rem) !important;
+  aspect-ratio: auto !important;
+  height: calc(100svh - var(--nav-h) - 11.25rem) !important;
+}
+
+html[data-device="laptop"] .adaptive-hero-title {
+  font-size: clamp(2.5rem, 4.4vw, 3.85rem) !important;
+}
+
+html[data-device="laptop"] .adaptive-hero-stats {
+  margin-top: 1.5rem !important;
+  padding-top: 1.15rem !important;
+}
+
+html[data-device="laptop"] .adaptive-hero-bio {
+  margin-top: 1rem !important;
+  font-size: 15px !important;
+  line-height: 1.58 !important;
+}
+
+html[data-device="laptop"] .adaptive-hero-ctas {
+  margin-top: 1.35rem !important;
+}
+
+html[data-device="laptop"] .adaptive-desk-inner {
+  min-height: calc(100svh - var(--nav-h) - 2rem) !important;
+  padding: 2rem 3rem !important;
+}
+
+html[data-device="laptop"] .adaptive-section {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+
+html[data-device="laptop"] .adaptive-section-heading {
+  font-size: clamp(1.85rem, 3.1vw, 2.55rem) !important;
+}
+
+html[data-device="laptop"] .adaptive-impact-grid {
+  margin-top: 2rem !important;
+  gap: 1rem !important;
+}
+
+html[data-device="laptop"] .adaptive-impact-card {
+  padding: 1.5rem 1.75rem !important;
+}
+
+html[data-device="laptop"] .adaptive-page-intro {
+  padding-top: calc(var(--nav-h) + 1.75rem) !important;
+  padding-bottom: 1.75rem !important;
+}
+
+html[data-device="laptop"] .adaptive-journey-diagram {
+  max-width: 340px !important;
+}
+
+html[data-device="laptop"] .adaptive-journey-divider {
+  margin-top: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+html[data-device="laptop"] .adaptive-journey-grid {
+  margin-top: 1.75rem !important;
+}
+
+html[data-device="laptop"] .adaptive-initiative-card {
+  aspect-ratio: 16 / 10 !important;
+  max-height: calc(100svh - var(--nav-h) - 10.5rem) !important;
+}
+
+html[data-device="laptop"] .adaptive-manifesto {
+  padding-top: 2.5rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+/* Native Horizontal Scroll-Snap Track for Mobile & Tablet/Touch */
+.adaptive-snap-controls {
+  display: none;
+}
+
+html[data-device="mobile"] .adaptive-snap-track,
+html[data-device="tablet"] .adaptive-snap-track,
+html[data-input="touch"] .adaptive-snap-track {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 1rem !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 0.35rem;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+}
+
+html[data-device="mobile"] .adaptive-snap-track::-webkit-scrollbar,
+html[data-device="tablet"] .adaptive-snap-track::-webkit-scrollbar,
+html[data-input="touch"] .adaptive-snap-track::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-device="mobile"] .adaptive-snap-track > * {
+  flex: 0 0 80% !important;
+  scroll-snap-align: start;
+}
+
+html[data-device="tablet"] .adaptive-snap-track > *,
+html[data-input="touch"]:not([data-device="mobile"]) .adaptive-snap-track > * {
+  flex: 0 0 46% !important;
+  scroll-snap-align: start;
+}
+
+html[data-device="mobile"] .adaptive-snap-controls,
+html[data-device="tablet"] .adaptive-snap-controls,
+html[data-input="touch"] .adaptive-snap-controls {
+  display: flex;
+}
+
+/* Mobile Touch Ergonomics: min 48px buttons/CTAs, >= 16px inputs (prevents iOS zoom) */
+html[data-device="mobile"] .adaptive-touch-btn {
+  min-height: 48px !important;
+}
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Ensure reduced motion cleanly neutralizes CSS scroll/transform transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Editorial underline slide for footer dispatch link */

@@ -24,8 +24,8 @@ export function HeroSection() {
   const activeItem = HERO_HIGHLIGHTS[activeIndex];
 
   return (
-    <section className="bg-[#F4F1EA] pt-28 md:pt-32 lg:pt-36 pb-16 md:pb-24 px-6 md:px-14">
-      <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+    <section className="adaptive-hero bg-[#F4F1EA] pt-[calc(var(--nav-h)+1.75rem)] md:pt-[calc(var(--nav-h)+2.75rem)] pb-14 md:pb-24 px-5 sm:px-6 md:px-14">
+      <div className="mx-auto w-full max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left 6 Cols: Personal Academic Introduction */}
         <div className="lg:col-span-6 flex flex-col items-start">
           <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium text-[#7A776F] mb-6">
@@ -40,7 +40,7 @@ export function HeroSection() {
             stagger={0.08}
             delayOffset={0.08}
             lines={["Dr. Rajeshwar", "Deshmukh"]}
-            className="font-light text-[clamp(2.85rem,5.4vw,4.85rem)] leading-[1.04] tracking-[-0.032em] text-[#181817]"
+            className="adaptive-hero-title font-light text-[clamp(2.5rem,5.4vw,4.85rem)] leading-[1.04] tracking-[-0.032em] text-[#181817]"
           />
 
           <motion.p
@@ -65,7 +65,7 @@ export function HeroSection() {
               delay: 0.38,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-7 max-w-[540px] text-[16px] md:text-[17px] leading-[1.7] text-[#42413D]"
+            className="adaptive-hero-bio mt-5 sm:mt-7 max-w-[540px] text-[15px] sm:text-[16px] md:text-[17px] leading-[1.65] sm:leading-[1.7] text-[#42413D]"
           >
             Over twenty-six years, I have taught thermal and manufacturing
             systems, mentored doctoral scholars, and guided an autonomous
@@ -82,7 +82,7 @@ export function HeroSection() {
               delay: 0.5,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="adaptive-hero-ctas mt-7 sm:mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4"
           >
             <WovenPillButton href="/journey" variant="solid">
               READ VISION
@@ -97,7 +97,7 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.75, delay: 0.62 }}
-            className="mt-12 pt-7 border-t border-[#D6D2C7] w-full max-w-[520px] grid grid-cols-3 gap-6"
+            className="adaptive-hero-stats mt-9 sm:mt-12 pt-6 sm:pt-7 border-t border-[#D6D2C7] w-full max-w-[520px] grid grid-cols-3 gap-4 sm:gap-6"
           >
             <div>
               <div className="font-editorial font-light text-2xl sm:text-3xl tracking-[-0.025em] text-[#181817]">
@@ -137,7 +137,7 @@ export function HeroSection() {
           }}
           className="lg:col-span-6 flex flex-col gap-4 w-full max-w-[560px] lg:ml-auto"
         >
-          <div className="relative aspect-[4/4.35] w-full rounded-2xl overflow-hidden border border-[#D6D2C7]/70 bg-[#EAE6DC]">
+          <div className="adaptive-hero-portrait relative aspect-[4/4.35] w-full rounded-2xl overflow-hidden border border-[#D6D2C7]/70 bg-[#EAE6DC]">
             <Image
               src={MEDIA.mentorPortrait}
               alt="Editorial portrait of Dr. Rajeshwar Deshmukh, Principal and Professor of Mechanical Engineering"

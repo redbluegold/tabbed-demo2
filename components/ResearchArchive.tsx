@@ -99,7 +99,7 @@ export function ResearchArchive() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(option)}
-                  className={`relative rounded-full px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] font-medium transition-colors duration-300 cursor-pointer border ${
+                  className={`relative rounded-full px-5 py-2.5 min-h-[44px] text-[11px] uppercase tracking-[0.14em] font-medium transition-colors duration-300 cursor-pointer border ${
                     active
                       ? "text-white border-[#284599]"
                       : "text-[#42413D] border-[#D6D2C7] hover:border-[#284599]/60 hover:text-[#181817]"
@@ -142,7 +142,7 @@ export function ResearchArchive() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="SEARCH TITLE, AUTHOR, YEAR, DOI..."
               aria-label="Search publications and patents"
-              className="w-full border-b border-[#D6D2C7] bg-transparent pl-7 pr-8 py-3 text-[11px] uppercase tracking-[0.12em] text-[#181817] placeholder:text-[#7A776F]/70 focus:border-[#284599] outline-none transition-colors"
+              className="w-full border-b border-[#D6D2C7] bg-transparent pl-7 pr-9 py-3 min-h-[44px] text-[16px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#181817] placeholder:text-[#7A776F]/70 focus:border-[#284599] outline-none transition-colors"
             />
             {query && (
               <button
@@ -245,7 +245,7 @@ export function ResearchArchive() {
                         <button
                           type="button"
                           onClick={() => handleCopy(entry)}
-                          className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] font-medium border transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                          className={`adaptive-touch-btn inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 min-h-[44px] text-[11px] uppercase tracking-[0.14em] font-medium border transition-all duration-300 cursor-pointer whitespace-nowrap ${
                             isCopied
                               ? "border-[#284599] bg-[#284599] text-white"
                               : "border-[#181817]/25 text-[#181817] hover:border-[#284599] hover:text-[#284599]"

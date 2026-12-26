@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SCHOLARSHIP_ITEMS } from "@/data/principal";
 import { MaskedText, RevealBlock } from "@/components/MaskedText";
 import { ResearchArchive } from "@/components/ResearchArchive";
+import { AdaptiveSnapStrip } from "@/components/AdaptiveSnapStrip";
 
 export const metadata: Metadata = {
   title: "Research & Patents",
@@ -14,7 +15,7 @@ export default function ResearchPage() {
   return (
     <div className="bg-[#F4F1EA]">
       {/* Page Intro Header */}
-      <section className="pt-28 md:pt-36 pb-10 px-6 md:px-14 bg-[#F4F1EA]">
+      <section className="adaptive-page-intro pt-[calc(var(--nav-h)+2.25rem)] md:pt-[calc(var(--nav-h)+3.25rem)] pb-8 md:pb-10 px-5 sm:px-6 md:px-14 bg-[#F4F1EA]">
         <div className="mx-auto max-w-[1320px]">
           <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] font-medium text-[#7A776F] mb-5">
             <span className="w-[6px] h-[6px] rounded-full bg-[#284599] inline-block" />
@@ -52,7 +53,12 @@ export default function ResearchPage() {
             className="font-light text-[clamp(1.9rem,3.3vw,2.85rem)] leading-[1.1] tracking-[-0.028em] text-[#181817]"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <AdaptiveSnapStrip
+            label="Featured Monographs"
+            itemCount={SCHOLARSHIP_ITEMS.length}
+            desktopGridClassName="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="mt-10 md:mt-12"
+          >
             {SCHOLARSHIP_ITEMS.map((pub, idx) => (
               <RevealBlock key={pub.id} delay={idx * 0.08}>
                 <article className="group">
@@ -61,7 +67,7 @@ export default function ResearchPage() {
                       src={pub.image}
                       alt={pub.alt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 86vw, 33vw"
                       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                     />
                     <div
@@ -74,7 +80,7 @@ export default function ResearchPage() {
                     </div>
                   </div>
 
-                  <h3 className="mt-5 font-light text-[21px] leading-[1.24] tracking-[-0.02em] text-[#181817]">
+                  <h3 className="mt-5 font-light text-[20px] sm:text-[21px] leading-[1.24] tracking-[-0.02em] text-[#181817]">
                     {pub.title}
                   </h3>
                   <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-[#7A776F]">
@@ -83,7 +89,7 @@ export default function ResearchPage() {
                 </article>
               </RevealBlock>
             ))}
-          </div>
+          </AdaptiveSnapStrip>
         </div>
       </section>
     </div>
