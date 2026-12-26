@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-linen: #F4F1EA;
+  --color-putty: #EAE6DC;
+  --color-card: #F3F0E8;
+  --color-ink: #181817;
+  --color-body: #42413D;
+  --color-muted: #7A776F;
+  --color-hairline: #D6D2C7;
+  --color-cobalt: #284599;
+  --color-cobalt-hover: #4D73C3;
+
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F4F1EA;
+    color: #181817;
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #F4F1EA;
+    color: #181817;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: #284599;
+    color: #FFFFFF;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Editorial underline slide for footer dispatch link */
+.dispatch-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dispatch-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.dispatch-link:hover::after {
+  transform: scaleX(1);
+  background-color: #4D73C3;
+}
